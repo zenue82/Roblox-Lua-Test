@@ -1,0 +1,346 @@
+echo "# Roblox-Lua-Test" >> README.md
+
+print("Hello World")
+
+-- This is my Script
+
+print("firts line")
+print("Second line")
+print("Third line")
+
+print("Hello"); print("World")
+
+print("Start")
+do
+	print("Inside")
+end
+print("Outside")
+
+local myVar = 5
+
+local playerName = "RobloxUser"
+print(playerName)
+
+score = 0
+do
+	local lives = 3
+	print(score)
+	print(lives)
+end
+print(score)
+
+local health = 100
+health = health - 20
+print(health)
+
+local x, y = 5, 10
+print(x, y)
+
+local width = 4
+local height = 5
+local area = width + height
+print(area)
+
+local results = 5 + (3 +2)
+print(results)
+
+local negative = -5
+print(negative)
+
+local positive = 10
+local negative = -positive
+print(positive, negative)
+
+local first = "Hello"
+local second = "Wolrd"
+local combined = first .. " " .. second
+print(combined)
+
+local str = "Lua"
+print(#str)
+
+local isTrue = true
+print(type(isTrue))
+
+local playerScore
+playerScore = 0
+print(playerScore)
+
+local item = 5
+print(item)
+item = "five"
+print(item)
+
+print("line1\nLine2")
+
+local multi = [[
+Hello
+World
+]]
+
+do
+	local innerVar = 10
+	
+end
+
+local integer = 5
+local float = 5.5
+print(type(integer), type(float))
+
+local MyString = "Lua"
+print(type(MyString))
+
+local bool = true
+print(type(bool))
+
+local nothing = nil
+print(type(nothing))
+
+local myFunc = function() print("Roblox") end
+print(type(myFunc))
+
+local tb1 = {1, 2, 3}
+local tb2 = {a = 1, b = 2, c = 3}
+print(type(tb1), type(tb2))
+
+local newpart = Instance.new("Part")
+print(type(newpart))
+
+local MyCo = coroutine.create(function() end)
+print(type(MyCo))
+
+local num = 10
+local str = tostring(num)
+print(type(str))
+
+local val = "text"
+if type(val) == "number" then
+	print("It's a string")
+end
+
+local a = 10
+local b = 3
+print(a + b)
+print(a - b)
+print(a * b)
+print(a / b)
+print(a % b)
+print(a ^ b)
+
+local x = 5
+local y = 10
+print(x == y)
+print(x ~= y)
+print(x < y)
+print(x > y)
+
+local a = true
+local b = false
+print(a and b)
+print(a or b)
+print(not a)
+print(5 > 3 and 2 < 4)
+
+local age = 18
+if age >= 18 then
+	print("Adult")
+elseif	age >= 65 then
+	print("You are retirement age")
+else
+	print("Not Adult")
+end
+
+local day = 3
+if day == 1 then
+	print("Monday")
+elseif day == 2 then
+	print("tuesday")
+elseif day == 3 then
+	print("Wednesday")
+--...
+end
+
+local x = 10
+local y = 20
+
+if x > 10 then
+	if y > 10 then
+		print("Both are greater than 10")
+	end
+end
+
+for i = 2,10,2 do
+	print(i)
+end
+
+local i = 1
+repeat
+	print(i)
+	i = i + 1
+until i > 5
+
+for i = 1,5 do
+	if i ~= 3 then
+		print(i)
+	end
+	print(i)
+end
+
+while true do
+	print("Hello Wolrd")
+	wait(1)
+end
+
+local tb1 = {a=1, b=2, c=3}
+for key, value in pairs(tb1) do
+	print(key, value)
+end
+
+for i = 10, 1, -1 do
+	print(i)
+end
+
+for i, v in ipairs({1,2,3})  do
+	print(i, v)
+end
+
+function add(a, b)
+	print(a + b)
+end
+
+add(3,4)
+
+function multiply(x,y)
+	return x * y
+end
+
+multiply(5,6)
+
+function square(x)
+	return x * x
+end
+local result square(4)
+print(result)
+
+function minMax(a,b)
+	if a < b then
+		return a,b
+	else
+		return b,a
+	end
+end
+local min, max = minMax(5,3)
+print(min, max)
+
+function sumProd(x, y)
+	return x + y, x * y
+end
+local s, p = sumProd(4,5)
+print(s,p)
+
+local function secret()
+	print("Hidden")
+end
+secret()
+
+-- or
+
+local func = function()
+	print("Unknown")
+end
+func()
+
+function apply(func, x)
+	return func(x)
+end
+local function double(y)
+	return y * 2
+end
+print(apply(double(5)))
+
+function makeCounter()
+	local count = 0
+	return function()
+		count = count + 1
+		return count
+	end
+end
+local counter = makeCounter()
+print(counter())
+print(counter())
+
+function makeAdder(n)
+	return function(x)
+		return x + n
+	end
+end
+local add5 = makeAdder(5)
+print(add5(10))
+
+function sum(...)
+	local total = 0
+	for _,v in ipairs({...}) do
+		total = total + v
+	end
+	return total
+end
+print(sum(1,2,3))
+
+function max(...)
+	local args = {...}
+	local maxVal = args[1]
+	for _,v in ipairs(args) do
+		if v > maxVal then
+			maxVal = v
+		end
+	end
+	return maxVal
+end
+print(max(3,7,2,8))
+
+function factorial(n, acc)
+	acc = acc or 1
+	if n == 0 then
+		return acc
+	else
+		return factorial(n-1, n*acc)
+	end
+end
+print(factorial(5))
+
+local dist = {color = "red", size =  10}
+print(item["color"])
+
+local mixed = {4,5,6, key = "numbers"}
+print(mixed[1], mixed.label)
+
+local colors = {"red", "blue", "green"}
+print(colors[1], colors.label)
+
+local colors = {"red", "blue", "green"}
+table.insert(colors, "orange")
+
+local colors = {"red", "blue", "green"}
+table.remove(colors, "blue")
+-- or
+table.remove(colors[1])
+
+local colors = {a=1, b=2, c=3}
+for k, v in pairs(colors) do
+	print(k,v)
+end
+
+local str = "Hello World 1"
+local num = 2006
+print(string.upper(str))
+print(string.lower(str))
+print(string.sub(str, 1, 5))
+print(string.find(str, "World"))
+print(string.gsub(str, "World", "Lua"))
+print(string.format("%s was launched in %d", str, num))
+print(string.rep(str, 3))
+local numbers = (string.match(str, "%d+"))
+print(numbers)
+print(string.captalize(str))
+
+
